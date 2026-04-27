@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>IdeasWeb IA | Soluciones de Inteligencia Artificial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- Font Awesome para iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0b0f15;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      color: #e5e7eb;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ============================================ */
+    /* 1. EFECTO GLASSMORPHISM - Vidrio esmerilado  */
+    /* ============================================ */
+    .glass-nav {
+      background: rgba(11, 15, 21, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(249, 115, 22, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 0;
+      transition: all 0.4s ease;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .logo span {
+      font-weight: 500;
+      color: #ffffff;
+      -webkit-text-fill-color: #ffffff;
+      margin-left: 2px;
+    }
+
+    /* Menú horizontal funcional con cambio de color naranja a blanco */
+    .menu-horizontal {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .menu-horizontal li a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #ffffff;
+      transition: all 0.3s ease;
+      padding: 8px 4px;
+      border-bottom: 2px solid transparent;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+    }
+
+    /* Efecto hover: cambia de blanco a naranja */
+    .menu-horizontal li a:hover {
+      color: #f97316;
+      border-bottom: 2px solid #f97316;
+      text-shadow: 0 0 12px rgba(249, 115, 22, 0.6);
+    }
+
+    .cta-nav {
+      background: #f97316;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #0b0f15;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      letter-spacing: 0.3px;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
+    }
+
+    .cta-nav:hover {
+      background: #ffffff;
+      color: #0b0f15;
+      box-shadow: 0 12px 28px rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* Hero con imagen de IA */
+    .hero {
+      padding: 40px 0 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .hero-text {
+      flex: 1 1 500px;
+    }
+
+    .hero-image {
+      flex: 1 1 350px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 30px;
+      box-shadow: 0 25px 45px rgba(249, 115, 22, 0.25);
+      transition: transform 0.4s ease;
+    }
+
+    /* 2. EFECTO PARALLAX SUAVE (hover) */
+    .hero-image img:hover {
+      transform: scale(1.02) translateY(-6px);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    /* Encabezados con azul marino */
+    .hero h1 .azul-marino {
+      color: #1e3a5f;
+      background: linear-gradient(135deg, #1e3a5f, #2d5f9e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .sub {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .highlight {
+      color: #f97316;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #9ca3af;
+      max-width: 650px;
+      margin-top: 12px;
+      border-left: 4px solid #f97316;
+      padding-left: 20px;
+    }
+
+    /* Grid de servicios con imágenes */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+      margin: 48px 0 40px;
+    }
+
+    .card {
+      background: rgba(20, 24, 30, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(249, 115, 22, 0.25);
+      border-radius: 28px;
+      padding: 22px 18px 20px;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 28px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    /* 3. EFECTO NEON BORDE (hover) */
+    .card:hover {
+      border-color: #f97316;
+      box-shadow: 0 0 22px rgba(249, 115, 22, 0.5), 0 20px 30px -10px black;
+      transform: translateY(-8px);
+      background: rgba(28, 34, 42, 0.9);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      background: #1e2630;
+      transition: 0.3s;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .card .desc {
+      font-size: 0.92rem;
+      color: #b0b8c1;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      background: rgba(249, 115, 22, 0.18);
+      color: #fb923c;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 30px;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+    }
+
+    .section-title {
+      margin: 35px 0 20px;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: inline-block;
+      border-bottom: 3px solid #f97316;
+      padding-bottom: 6px;
+    }
+
+    /* Encabezados azul marino en secciones */
+    .azul-heading {
+      color: #1e3a5f;
+      font-weight: 800;
+      background: linear-gradient(135deg, #1e3a5f, #2b5a9c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+      border-bottom: 3px solid #f97316;
+      padding-bottom: 5px;
+      font-size: 1.9rem;
+      margin: 35px 0 20px;
+    }
+
+    .process-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin: 18px 0 28px;
+    }
+
+    .process-item {
+      background: #13171f;
+      border-radius: 18px;
+      padding: 18px 20px;
+      border-left: 5px solid #f97316;
+      font-weight: 500;
+      color: #dddfe3;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.2s;
+    }
+
+    .process-item:hover {
+      background: #1e2530;
+      border-left-color: #ffffff;
+    }
+
+    .bullet-orange {
+      color: #f97316;
+      font-weight: 700;
+      margin-right: 8px;
+      font-size: 1.3rem;
+    }
+
+    .erp-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 14px 0 10px;
+    }
+
+    .erp-badge {
+      background: #1e232c;
+      border: 1px solid #374151;
+      color: #fb923c;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-weight: 700;
+    }
+
+    /* Propuesta personalizada ahora en AZUL MARINO */
+    .proposal-box {
+      background: linear-gradient(145deg, #0a1a2f, #0d2640);
+      border: 1px solid #2d5f9e;
+      border-radius: 28px;
+      padding: 32px;
+      margin: 35px 0;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 35px rgba(30, 58, 95, 0.5);
+    }
+
+    .proposal-box h3 {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .proposal-box p {
+      color: #cbd5e1;
+    }
+
+    /* 4. EFECTO GRADIENTE ANIMADO (se mantiene para otro uso) */
+    .animated-gradient {
+      background: linear-gradient(270deg, #f97316, #fb923c, #fbbf24, #f97316);
+      background-size: 300% 300%;
+      animation: gradientShift 4s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .btn-proposal {
+      background: #f97316;
+      color: #0b0f15;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 40px;
+      border: none;
+      margin-top: 22px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+    }
+
+    .btn-proposal:hover {
+      background: #ffffff;
+      color: #000;
+      box-shadow: 0 0 35px rgba(249,115,22,0.8);
+    }
+
+    .api-tags {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin: 15px 0;
+    }
+
+    .api-tag {
+      background: #0b0f15;
+      color: #f97316;
+      border: 1px solid #f97316;
+      padding: 8px 26px;
+      border-radius: 30px;
+      font-weight: 700;
+    }
+
+    /* 5. EFECTO TILT / SOMBRA 3D sutil en imágenes */
+    .img-3d-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s;
+    }
+
+    .img-3d-hover:hover {
+      transform: perspective(600px) rotateY(3deg) rotateX(2deg);
+      box-shadow: -15px 20px 30px rgba(0,0,0,0.7);
+    }
+
+    /* WhatsApp flotante */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25D366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.5);
+      z-index: 200;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      background: #1ebd56;
+      box-shadow: 0 15px 30px rgba(37, 211, 102, 0.7);
+    }
+
+    .contact-info {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      color: #b0b8c1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .contact-info i {
+      color: #f97316;
+      margin-right: 8px;
+    }
+
+    footer {
+      border-top: 1px solid #2d333b;
+      padding: 30px 0;
+      margin-top: 50px;
+      text-align: center;
+      color: #6b7280;
+    }
+
+    @media (max-width: 768px) {
+      .menu-horizontal {
+        gap: 16px;
+      }
+      .whatsapp-float {
+        width: 55px;
+        height: 55px;
+        font-size: 28px;
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Menú de navegación con glassmorfismo -->
+  <div class="glass-nav" id="inicio">
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">🧠 IdeasWeb<span>IA</span></div>
+        <ul class="menu-horizontal">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#chatbots">Chatbots</a></li>
+          <li><a href="#automatizacion">Automatización</a></li>
+          <li><a href="#erp">ERP</a></li>
+          <li><a href="#propuesta">Propuesta</a></li>
+        </ul>
+        <button class="cta-nav" onclick="document.getElementById('propuesta').scrollIntoView({behavior:'smooth'})">Solicitar propuesta</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Hero con imagen de IA -->
+    <div class="hero">
+      <div class="hero-text">
+        <h1><span class="azul-marino">Agencia de Inteligencia Artificial</span> con Soluciones Especializadas</h1>
+        <div class="sub">La IA ya no es una opción es el ecosistema donde <span class="highlight">compites y ganas</span></div>
+        <p>Las empresas que adoptan la IA hoy liderarán su industria mañana.</p>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop" alt="Inteligencia Artificial cerebro digital" class="img-3d-hover" loading="lazy">
+      </div>
+    </div>
+
+    <!-- Sección de servicios (ancla) -->
+    <div id="servicios"></div>
+    <div class="services-grid">
+      <div class="card" id="chatbots">
+        <img src="https://images.unsplash.com/photo-1531746790090-8b2e2d6b5a3d?q=80&w=500&auto=format&fit=crop" alt="Chatbot IA conversacional" class="card-img">
+        <h3>Chatbots con IA</h3>
+        <div class="desc">Asistentes virtuales inteligentes que atienden a tus clientes 24/7, resuelven dudas, califican leads y convierten visitantes en clientes.</div>
+        <div class="tags"><span class="tag">GPT-4</span><span class="tag">WhatsApp</span><span class="tag">Web</span></div>
+      </div>
+      <!-- 3 bloques adicionales para Chatbots con IA -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=500&auto=format&fit=crop" alt="Chatbot multicanal" class="card-img">
+        <h3>Chatbot Multicanal</h3>
+        <div class="desc">Integración simultánea en WhatsApp, Messenger, Instagram y web. Un mismo cerebro de IA para todos tus canales digitales.</div>
+        <div class="tags"><span class="tag">Omnicanal</span><span class="tag">API</span><span class="tag">Social</span></div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1535378917042-10a22c95931a?q=80&w=500&auto=format&fit=crop" alt="Chatbot voz" class="card-img">
+        <h3>Chatbot con Voz</h3>
+        <div class="desc">Asistentes que entienden lenguaje natural hablado. Perfectos para call centers y atención telefónica automatizada con IA.</div>
+        <div class="tags"><span class="tag">Voz</span><span class="tag">NLP</span><span class="tag">Cloud</span></div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=500&auto=format&fit=crop" alt="Chatbot ecommerce" class="card-img">
+        <h3>Chatbot E-commerce</h3>
+        <div class="desc">Recomendación de productos, carrito inteligente y seguimiento de pedidos mediante IA conversacional integrada a tu tienda.</div>
+        <div class="tags"><span class="tag">Shopify</span><span class="tag">Woo</span><span class="tag">Magento</span></div>
+      </div>
+    </div>
+
+    <!-- Más servicios generales -->
+    <div class="services-grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=500&auto=format&fit=crop" alt="Automatización robot" class="card-img">
+        <h3>Automatización de Procesos</h3>
+        <div class="desc">Eliminamos las tareas repetitivas de tu empresa imponiendo flujos automatizados con inteligencia artificial que trabajan sin descanso.</div>
+        <div class="tags"><span class="tag">NDA</span><span class="tag">Masas</span><span class="tag">Zipper</span></div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=500&auto=format&fit=crop" alt="Ventas IA dashboard" class="card-img">
+        <h3>AI para tu Equipo de Ventas</h3>
+        <div class="desc">Herramientas de IA que potencian a tu equipo comercial: CRM inteligente, scoring de leads, predicción de cierre y análisis de conversaciones.</div>
+        <div class="tags"><span class="tag">CRM IA</span><span class="tag">Leads</span><span class="tag">Analytics</span></div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=500&auto=format&fit=crop" alt="Contenido IA" class="card-img">
+        <h3>Generación de Contenido</h3>
+        <div class="desc">Creamos sistemas de IA que generan contenido de alta calidad para tu marca: blogs, redes sociales, emails, descripciones de productos y más.</div>
+        <div class="tags"><span class="tag">GPT-4</span><span class="tag">WhatsApp</span><span class="tag">Web</span></div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=500&auto=format&fit=crop" alt="Análisis datos IA" class="card-img">
+        <h3>Análisis de Datos con IA</h3>
+        <div class="desc">Convertimos tus datos en insights accionables usando modelos de machine learning que predicen tendencias y optimizan tus decisiones.</div>
+        <div class="tags"><span class="tag">N/A</span><span class="tag">Masas</span><span class="tag">Zipper</span></div>
+      </div>
+    </div>
+
+    <!-- Propuesta personalizada en AZUL MARINO -->
+    <div class="proposal-box" id="propuesta">
+      <h3>Solicitar Propuesta Personalizada</h3>
+      <p>Desarrollamos proyectos de IA completamente personalizados según las necesidades específicas de tu empresa e industria.</p>
+      <div class="api-tags"><span class="api-tag">Custom</span><span class="api-tag">Enterprise</span><span class="api-tag">API</span></div>
+      <button class="btn-proposal">Quiero mi propuesta</button>
+      <div class="contact-info">
+        <div><i class="fas fa-envelope"></i> ideasweb@gmail.com</div>
+        <div><i class="fas fa-phone-alt"></i> +52 55 3645 9225</div>
+      </div>
+    </div>
+
+    <!-- Conformación de Contenido con encabezado azul marino -->
+    <div class="duo-block" id="automatizacion">
+      <h2 class="azul-heading">Conformación de Contenido con IA</h2>
+      <div class="process-list">
+        <div class="process-item"><span class="bullet-orange">•</span> Debes de entregar IA en periodos de tiempo cortos.</div>
+        <div class="process-item"><span class="bullet-orange">•</span> Desarrollamos IA de forma continua y eficiente.</div>
+        <div class="process-item"><span class="bullet-orange">•</span> Utilizamos IA para mejorar la experiencia del cliente.</div>
+      </div>
+    </div>
+
+    <div class="duo-block">
+      <h2 class="azul-heading">Automatización de Procesos con IA</h2>
+      <p style="color:#b0b8c1; margin-bottom:10px;">Automatizamos procesos de IA mediante el uso de IA para identificar oportunidades de mejora y maximizar el impacto.</p>
+      <div class="process-list">
+        <div class="process-item"><span class="bullet-orange">•</span> Gestión de procesos</div>
+        <div class="process-item"><span class="bullet-orange">•</span> Optimización de procesos</div>
+        <div class="process-item"><span class="bullet-orange">•</span> Reducción de costos</div>
+      </div>
+    </div>
+
+    <div class="duo-block" id="erp">
+      <h2 class="azul-heading">Integración de IA con ERP</h2>
+      <p style="color:#b0b8c1;">Integramos IA con ERP para mejorar la gestión de procesos y optimizar los recursos.</p>
+      <div class="erp-row">
+        <span class="erp-badge">ERP</span>
+        <span class="erp-badge">SAP</span>
+        <span class="erp-badge">Oracle</span>
+      </div>
+    </div>
+
+    <!-- Repeticiones fieles al archivo adjunto -->
+    <div class="proposal-box">
+      <h3>Solicitar Propuesta Personalizada</h3>
+      <p>Desarrollamos proyectos de IA que responden a tus necesidades específicas de tu empresa e industria.</p>
+      <div class="api-tags"><span class="api-tag">Custom</span><span class="api-tag">Enterprise</span><span class="api-tag">API</span></div>
+      <button class="btn-proposal">Solicitar ahora</button>
+    </div>
+
+    <div class="duo-block">
+      <h2 class="azul-heading">Conformación de Contenido con IA</h2>
+      <div class="process-list">
+        <div class="process-item"><span class="bullet-orange">•</span> Debes de entregar IA en periodos de tiempo cortos.</div>
+        <div class="process-item"><span class="bullet-orange">•</span> Desarrollamos IA de forma continua y eficiente.</div>
+        <div class="process-item"><span class="bullet-orange">•</span> Utilizamos IA para mejorar la experiencia del cliente.</div>
+      </div>
+    </div>
+
+    <div class="duo-block">
+      <h2 class="azul-heading">Automatización de Procesos con IA</h2>
+      <p style="color:#b0b8c1;">Automatizamos procesos de IA mediante el uso de IA para identificar oportunidades de mejora y maximizar el impacto.</p>
+      <div class="process-list">
+        <div class="process-item"><span class="bullet-orange">•</span> Gestión de procesos</div>
+        <div class="process-item"><span class="bullet-orange">•</span> Optimización de procesos</div>
+        <div class="process-item"><span class="bullet-orange">•</span> Reducción de costos</div>
+      </div>
+    </div>
+
+    <div class="duo-block">
+      <h2 class="azul-heading">Integración de IA con ERP</h2>
+      <p style="color:#b0b8c1;">Integramos IA con ERP para mejorar la gestión de procesos y optimizar los recursos.</p>
+      <div class="erp-row">
+        <span class="erp-badge">ERP</span>
+        <span class="erp-badge">SAP</span>
+        <span class="erp-badge">Oracle</span>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2025 IdeasWeb IA — Soluciones inteligentes para empresas que lideran el futuro.</p>
+      <p style="font-size:0.8rem; color:#4b5563;">Contacto: ideasweb@gmail.com | +52 55 3645 9225</p>
+    </footer>
+  </div>
+
+  <!-- WhatsApp flotante -->
+  <a href="https://wa.me/525536459225" target="_blank" class="whatsapp-float" title="Chatea con nosotros en WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Script para funcionalidad extra del menú -->
+  <script>
+    // Smooth scroll para todos los enlaces del menú
+    document.querySelectorAll('.menu-horizontal a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId !== '#') {
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+
+    // Botones de propuesta también con scroll suave
+    document.querySelectorAll('.cta-nav, .btn-proposal').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const propuestaSection = document.getElementById('propuesta');
+        if (propuestaSection) {
+          propuestaSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
